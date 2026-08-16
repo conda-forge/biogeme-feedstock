@@ -1,27 +1,27 @@
 {% set name = "biogeme" %}
-{% set version = "3.3.2" %}
+{% set version = "3.3.4" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/biogeme-{{ version }}.tar.gz
-  sha256: 04fd59c93fa3eafc4a3af229f31601727b9f76b9fe64792b5bbf84b6c9c87d7c
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/biogeme-{{ version }}.tar.gz
+  sha256: 1f504dc83bcbd396838fbdbe1b172af63a7000c3802ca1392c0a0dfcce84ffd7
 
 build:
   skip: true  # [win or py<311]
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  number: 1
+  number: 0
 
 requirements:
   host:
-    - python                  
+    - python
     - setuptools >=75.0
     - wheel
     - pip
   run:
-    - python                   
+    - python
     - pandas >=2.3.0,<3
     - scipy >=1.15.3
     - tqdm >=4.67.1
